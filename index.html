@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr" data-color-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Anti-Arnaques - Mairie du Mesnil-Amelot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Écran de démarrage -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="logo-section">
+                    <h1 class="game-title">🏛️ Formation Anti-Arnaques</h1>
+                    <p class="game-subtitle">Mairie du Mesnil-Amelot</p>
+                    <p class="game-info">Seine-et-Marne (77990) - 1020 habitants</p>
+                </div>
+                
+                <div class="card profile-selection">
+                    <div class="card__body">
+                        <h2>Sélectionnez votre service municipal</h2>
+                        <p class="service-description">Chaque service a des questions spécifiques adaptées à ses responsabilités et niveau de risque.</p>
+                        <div class="department-grid">
+                            <button class="dept-btn" data-dept="direction">
+                                <span class="dept-icon">👔</span>
+                                <span class="dept-name">Direction générale</span>
+                                <span class="risk-badge risk-very-high">Risque très élevé</span>
+                                <span class="dept-focus">Fraude maire, décisions stratégiques, gestion crise</span>
+                            </button>
+                            <button class="dept-btn" data-dept="etat_civil">
+                                <span class="dept-icon">📄</span>
+                                <span class="dept-name">État civil</span>
+                                <span class="risk-badge risk-high">Risque élevé</span>
+                                <span class="dept-focus">Protection données, RGPD, usurpation identité</span>
+                            </button>
+                            <button class="dept-btn" data-dept="urbanisme">
+                                <span class="dept-icon">🏗️</span>
+                                <span class="dept-name">Urbanisme</span>
+                                <span class="risk-badge risk-high">Risque élevé</span>
+                                <span class="dept-focus">Arnaques promoteurs, faux permis, marchés BTP</span>
+                            </button>
+                            <button class="dept-btn" data-dept="finances">
+                                <span class="dept-icon">💰</span>
+                                <span class="dept-name">Finances / Comptabilité</span>
+                                <span class="risk-badge risk-very-high">Risque très élevé</span>
+                                <span class="dept-focus">FOVI, fausses factures, virements frauduleux</span>
+                            </button>
+                            <button class="dept-btn" data-dept="techniques">
+                                <span class="dept-icon">⚙️</span>
+                                <span class="dept-name">Services techniques</span>
+                                <span class="risk-badge risk-high">Risque élevé</span>
+                                <span class="dept-focus">Fournisseurs, maintenance, équipements</span>
+                            </button>
+                            <button class="dept-btn" data-dept="communication">
+                                <span class="dept-icon">📢</span>
+                                <span class="dept-name">Communication</span>
+                                <span class="risk-badge risk-medium">Risque moyen</span>
+                                <span class="dept-focus">Fake news, manipulation médiatique, réseaux sociaux</span>
+                            </button>
+                            <button class="dept-btn" data-dept="social">
+                                <span class="dept-icon">🤝</span>
+                                <span class="dept-name">Action sociale (CCAS)</span>
+                                <span class="risk-badge risk-high">Risque élevé</span>
+                                <span class="dept-focus">Fraude aux prestations, personnes vulnérables</span>
+                            </button>
+                            <button class="dept-btn" data-dept="secretariat">
+                                <span class="dept-icon">📋</span>
+                                <span class="dept-name">Secrétariat général</span>
+                                <span class="risk-badge risk-medium">Risque moyen</span>
+                                <span class="dept-focus">Procédures, coordination, support administratif</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de présentation -->
+    <div id="intro-screen" class="screen">
+        <div class="container">
+            <div class="intro-content">
+                <h1>Bienvenue, Agent Municipal !</h1>
+                <div class="card">
+                    <div class="card__body">
+                        <div id="selected-service-info" class="selected-service">
+                            <!-- Informations du service sélectionné -->
+                        </div>
+                        
+                        <p>Vous êtes un agent de la <strong>Mairie du Mesnil-Amelot</strong>. Votre mission : détecter et gérer les arnaques qui menacent notre collectivité territoriale et ses citoyens.</p>
+                        
+                        <div class="mission-stats">
+                            <div class="stat-item">
+                                <span class="stat-icon">🎯</span>
+                                <span class="stat-text">5 Modules de formation</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">⏱️</span>
+                                <span class="stat-text">20-25 minutes</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">🏆</span>
+                                <span class="stat-text">1000 points maximum</span>
+                            </div>
+                        </div>
+
+                        <div class="modules-preview">
+                            <h3>Vos missions (scoring revu) :</h3>
+                            <div class="module-list">
+                                <div class="module-item">
+                                    <span class="module-icon">📧</span>
+                                    <span class="module-name">Email Inspector</span>
+                                    <span class="module-points">8 emails × 25 pts = 200 pts max</span>
+                                </div>
+                                <div class="module-item">
+                                    <span class="module-icon">🔗</span>
+                                    <span class="module-name">URL Analyzer</span>
+                                    <span class="module-points">10 URLs × 20 pts = 200 pts max</span>
+                                </div>
+                                <div class="module-item">
+                                    <span class="module-icon">📞</span>
+                                    <span class="module-name">Phone Shield</span>
+                                    <span class="module-points">4 appels × 50 pts = 200 pts max</span>
+                                </div>
+                                <div class="module-item">
+                                    <span class="module-icon">👥</span>
+                                    <span class="module-name">Social Detector</span>
+                                    <span class="module-points">5 cas × 40 pts = 200 pts max</span>
+                                </div>
+                                <div class="module-item">
+                                    <span class="module-icon">🚨</span>
+                                    <span class="module-name">Crisis Manager</span>
+                                    <span class="module-points">5 décisions × 40 pts = 200 pts max</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn--primary btn--lg" id="start-training">
+                            Commencer la formation 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barre de progression globale -->
+    <div id="progress-bar" class="progress-container hidden">
+        <div class="container">
+            <div class="progress-content">
+                <div class="progress-info">
+                    <span class="current-module">Module 1/5</span>
+                    <span class="current-score">Score: 0/1000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module 1: Email Inspector -->
+    <div id="module1-screen" class="screen module-screen">
+        <div class="container">
+            <div class="module-header">
+                <h2>📧 Email Inspector</h2>
+                <p>Analysez ces emails spécifiques à votre service et classifiez-les selon leur niveau de menace</p>
+                <div class="module-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="module1-timer">5:00</span>
+                </div>
+            </div>
+
+            <div class="email-interface">
+                <div class="email-list">
+                    <div id="current-email" class="email-card">
+                        <!-- Contenu dynamique de l'email -->
+                    </div>
+                </div>
+
+                <div class="classification-panel">
+                    <h3>Classification (25 pts si correct) :</h3>
+                    <div class="classification-buttons">
+                        <button class="classify-btn safe" data-classification="LÉGITIME">
+                            <span class="btn-icon">✅</span>
+                            <span class="btn-text">LÉGITIME</span>
+                        </button>
+                        <button class="classify-btn warning" data-classification="PAS_SUR">
+                            <span class="btn-icon">⚠️</span>
+                            <span class="btn-text">PAS SÛR</span>
+                        </button>
+                        <button class="classify-btn suspicious" data-classification="SUSPECT">
+                            <span class="btn-icon">🔍</span>
+                            <span class="btn-text">SUSPECT</span>
+                        </button>
+                        <button class="classify-btn danger" data-classification="DANGER">
+                            <span class="btn-icon">🚨</span>
+                            <span class="btn-text">DANGER</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-counter">
+                Email <span id="current-email-number">1</span> sur <span id="total-emails">8</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module 2: URL Analyzer -->
+    <div id="module2-screen" class="screen module-screen">
+        <div class="container">
+            <div class="module-header">
+                <h2>🔗 URL Analyzer</h2>
+                <p>Analysez ces 10 URLs et identifiez leur niveau de danger (20 pts par bonne réponse)</p>
+                <div class="module-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="module2-timer">4:00</span>
+                </div>
+            </div>
+
+            <div class="url-analyzer">
+                <div id="url-question-container" class="url-question">
+                    <!-- Question URL courante -->
+                </div>
+
+                <div class="url-classification">
+                    <h3>Cette URL est :</h3>
+                    <div class="url-buttons">
+                        <button class="url-btn safe" data-classification="LEGITIME">
+                            <span class="btn-icon">✅</span>
+                            <span class="btn-text">LÉGITIME</span>
+                        </button>
+                        <button class="url-btn suspicious" data-classification="IP_SUSPECT">
+                            <span class="btn-icon">🔍</span>
+                            <span class="btn-text">IP SUSPECT</span>
+                        </button>
+                        <button class="url-btn warning" data-classification="SOUS_DOMAINE_PIEGE">
+                            <span class="btn-icon">🎭</span>
+                            <span class="btn-text">SOUS-DOMAINE PIÉGÉ</span>
+                        </button>
+                        <button class="url-btn danger" data-classification="DOMAINE_FALSIFIE">
+                            <span class="btn-icon">🚨</span>
+                            <span class="btn-text">DOMAINE FALSIFIÉ</span>
+                        </button>
+                        <button class="url-btn warning" data-classification="RACCOURCISSEUR_SUSPECT">
+                            <span class="btn-icon">🔗</span>
+                            <span class="btn-text">RACCOURCISSEUR SUSPECT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="url-counter">
+                    URL <span id="current-url-number">1</span> sur <span id="total-urls">10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module 3: Phone Shield -->
+    <div id="module3-screen" class="screen module-screen">
+        <div class="container">
+            <div class="module-header">
+                <h2>📞 Phone Shield</h2>
+                <p>Gérez ces 4 appels suspects avec les bonnes réactions (50 pts par bonne réaction)</p>
+                <div class="module-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="module3-timer">3:00</span>
+                </div>
+            </div>
+
+            <div class="phone-interface">
+                <div class="phone-display">
+                    <div class="incoming-call">
+                        <div class="caller-id">
+                            <span class="caller-icon">📞</span>
+                            <div class="caller-info">
+                                <div class="caller-name" id="caller-name">Services préfectoraux</div>
+                                <div class="caller-number">01 XX XX XX XX</div>
+                            </div>
+                        </div>
+                        
+                        <div class="call-message">
+                            <p id="call-message">Contrôle urgence comptabilité communale. Transmettez-nous les codes d'accès au logiciel pour vérification.</p>
+                        </div>
+                    </div>
+
+                    <div class="phone-actions">
+                        <button class="phone-btn hang-up" data-action="RACCROCHER">
+                            <span class="btn-icon">📞</span>
+                            <span class="btn-text">RACCROCHER</span>
+                        </button>
+                        <button class="phone-btn callback" data-action="DEMANDER_RAPPEL">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">DEMANDER RAPPEL</span>
+                        </button>
+                        <button class="phone-btn transfer" data-action="TRANSFERER_SECURITE">
+                            <span class="btn-icon">🔒</span>
+                            <span class="btn-text">TRANSFÉRER SÉCURITÉ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="call-counter">
+                    Appel <span id="current-call-number">1</span> sur <span id="total-calls">4</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module 4: Social Detector -->
+    <div id="module4-screen" class="screen module-screen">
+        <div class="container">
+            <div class="module-header">
+                <h2>👥 Social Detector</h2>
+                <p>Analysez ces 5 profils et demandes de connexion (40 pts par bonne décision)</p>
+                <div class="module-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="module4-timer">4:00</span>
+                </div>
+            </div>
+
+            <div class="social-interface">
+                <div class="profile-card" id="current-profile">
+                    <!-- Contenu dynamique du profil -->
+                </div>
+
+                <div class="social-actions">
+                    <h3>Que faites-vous ?</h3>
+                    <div class="action-buttons">
+                        <button class="social-btn accept" data-action="accept">
+                            <span class="btn-icon">✅</span>
+                            <span class="btn-text">ACCEPTER</span>
+                        </button>
+                        <button class="social-btn refuse" data-action="refuse">
+                            <span class="btn-icon">❌</span>
+                            <span class="btn-text">REFUSER</span>
+                        </button>
+                        <button class="social-btn verify" data-action="verify">
+                            <span class="btn-icon">🔍</span>
+                            <span class="btn-text">VÉRIFIER</span>
+                        </button>
+                        <button class="social-btn report" data-action="report">
+                            <span class="btn-icon">🚨</span>
+                            <span class="btn-text">SIGNALER</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-counter">
+                    Profil <span id="current-profile-number">1</span> sur <span id="total-profiles">5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module 5: Crisis Manager -->
+    <div id="module5-screen" class="screen module-screen">
+        <div class="container">
+            <div class="module-header">
+                <h2>🚨 Crisis Manager</h2>
+                <p>Gérez ces 5 crises avec les meilleures décisions (40 pts par bonne décision)</p>
+                <div class="module-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="module5-timer">4:00</span>
+                </div>
+            </div>
+
+            <div class="crisis-interface">
+                <div class="crisis-situation">
+                    <div class="alert-box">
+                        <h3>🚨 ALERTE SÉCURITÉ</h3>
+                        <p id="crisis-description">Des employés rapportent des emails suspects demandant des virements urgents au nom du maire. Plusieurs agents ont déjà été contactés.</p>
+                    </div>
+                </div>
+
+                <div class="crisis-actions">
+                    <h3>Actions immédiates :</h3>
+                    <div class="crisis-buttons" id="crisis-buttons">
+                        <!-- Boutons générés dynamiquement selon le scénario -->
+                    </div>
+                </div>
+
+                <div class="crisis-counter">
+                    Crise <span id="current-crisis-number">1</span> sur <span id="total-crises">5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de feedback -->
+    <div id="feedback-screen" class="screen">
+        <div class="container">
+            <div class="feedback-content">
+                <div class="feedback-header">
+                    <div class="feedback-icon" id="feedback-icon">✅</div>
+                    <h2 id="feedback-title">Bonne réponse !</h2>
+                </div>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <div class="score-update">
+                            <span class="points-earned" id="points-earned">+25 points</span>
+                            <span class="total-score">Score total: <span id="current-total-score">0</span>/1000</span>
+                        </div>
+                        
+                        <div class="explanation" id="explanation">
+                            <!-- Explication détaillée -->
+                        </div>
+
+                        <div class="signals-detected" id="signals-detected">
+                            <h4>Points clés :</h4>
+                            <ul id="signals-list">
+                                <!-- Liste des signaux -->
+                            </ul>
+                        </div>
+
+                        <button class="btn btn--primary" id="continue-btn">Continuer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de résultats final -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <div class="results-content">
+                <div class="results-header">
+                    <h1>🎉 Formation terminée !</h1>
+                    <div class="final-score">
+                        <span class="score-label">Score final :</span>
+                        <span class="score-value" id="final-score">0</span>
+                        <span class="score-max">/ 1000</span>
+                    </div>
+                </div>
+
+                <div class="badge-earned">
+                    <div class="badge-icon" id="earned-badge-icon">🛡️</div>
+                    <h2 id="earned-badge-name">Agent Vigilant</h2>
+                    <p id="earned-badge-description">Vous avez terminé votre formation avec succès !</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="card result-card">
+                        <div class="card__body">
+                            <h3>📊 Performance par module</h3>
+                            <div class="module-scores" id="module-scores">
+                                <!-- Scores par module -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card result-card">
+                        <div class="card__body">
+                            <h3>⏱️ Temps de completion</h3>
+                            <div class="completion-time">
+                                <span class="time-value" id="completion-time">22:45</span>
+                                <span class="time-target">Objectif: 20-25 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card result-card">
+                        <div class="card__body">
+                            <h3>🎯 Points d'amélioration</h3>
+                            <div class="improvement-tips" id="improvement-tips">
+                                <!-- Conseils personnalisés -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                    <button class="btn btn--primary btn--lg" id="get-certificate">
+                        📜 Générer certificat TXT
+                    </button>
+                    <button class="btn btn--secondary" id="restart-game">
+                        🔄 Recommencer la formation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de saisie du mot de passe pour le certificat -->
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔒 Accès sécurisé au certificat TXT</h3>
+                <button class="modal-close" id="close-password-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Pour générer et télécharger le certificat officiel au format TXT, veuillez saisir le mot de passe de sécurité :</p>
+                <div class="form-group">
+                    <label class="form-label" for="certificate-password">Mot de passe :</label>
+                    <input type="password" id="certificate-password" class="form-control" placeholder="Saisissez le mot de passe">
+                </div>
+                <div id="password-error" class="password-error hidden">
+                    ❌ Mot de passe incorrect. <span id="attempts-left">3</span> tentative(s) restante(s).
+                </div>
+                <div class="password-hint">
+                    <small>💡 Le fichier TXT généré sera en lecture seule et non modifiable.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" id="cancel-password">Annuler</button>
+                <button class="btn btn--primary" id="validate-password">Générer certificat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
