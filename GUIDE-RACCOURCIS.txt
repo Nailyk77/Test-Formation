@@ -1,0 +1,17 @@
+GUIDE RAPIDE - RACCOURCI DE MESSAGE PERSONNALISE
+================================================
+
+Exemple : envoyer les messages choisis dans l'assistant a Marie.
+
+1. Ouvrez l'app Raccourcis sur l'iPhone.
+2. Creez un nouveau raccourci.
+3. Nommez-le exactement : Message Marie
+4. Ajoutez l'action Envoyer un message.
+5. Choisissez Marie comme destinataire fixe.
+6. Dans le champ du message, choisissez la variable Entree du raccourci.
+7. Gardez l'affichage ou la confirmation lors de l'execution si vous souhaitez une verification Apple supplementaire.
+8. Dans Mon assistant : Mode aidant > Contacts et photos > Marie > Nom du raccourci Messages.
+9. Saisissez exactement : Message Marie
+10. Testez avec une phrase sans importance.
+
+Le nom exact de certaines options peut varier legerement selon la version d'iOS et la langue de l'iPhone.
